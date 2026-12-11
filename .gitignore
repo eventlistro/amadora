@@ -1,0 +1,8 @@
+node_modules
+dist
+.DS_Store
+.vercel
+*.docx
+.qc_sheet.jpg
+01-referinte/
+.impeccable

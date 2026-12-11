@@ -1,0 +1,8 @@
+03-video
+02-cadre-cheie
+01-referinte
+*.docx
+.qc_sheet.jpg
+node_modules
+dist
+.impeccable
