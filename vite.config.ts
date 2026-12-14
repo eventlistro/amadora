@@ -16,7 +16,7 @@ const jsonLd = () => {
       '@type': 'Product',
       name: PRODUCTS.oglinda.name,
       description: `Oglindă decorativă geometrică, ${PRODUCTS.oglinda.size}, lamele din stejar natural, șipci de pin, model chevron, ramă argintie. Lucrată manual.`,
-      image: `${SITE.url}/img/k2-oglinda-studio-1600.webp`,
+      image: `${SITE.url}/img/o-lumina-1600.webp`,
       brand: { '@type': 'Brand', name: SITE.name },
       material: 'Stejar natural, pin',
       offers: offer(PRODUCTS.oglinda.price, LINKS.oglinda),
@@ -54,7 +54,7 @@ const inlineCss = (): Plugin => ({
         }
       }
     }
-    const fonts = Object.keys(bundle).filter((n) => /(cormorant-garamond-latin-wght-(normal|italic)|inter-latin-wght-normal)-.*\.woff2$/.test(n));
+    const fonts = Object.keys(bundle).filter((n) => /(cormorant-garamond-latin(-ext)?-wght-(normal|italic)|inter-latin-wght-normal)-.*\.woff2$/.test(n));
     const preloads = fonts.map((n) => `<link rel="preload" as="font" type="font/woff2" href="/${n}" crossorigin>`).join('');
     html.source = src.replace('</title>', `</title>${preloads}`);
   },

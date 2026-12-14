@@ -18,11 +18,11 @@
   <meta property="og:image" content="https://amadora.ro/og.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Living luminos la apus, cu oglinda Chevron pe perete și setul de șah roz pe măsuță" />
+  <meta property="og:image:alt" content="Oglinda Chevron din stejar, în care se reflectă o cameră însorită, cu perdele de in și pampas" />
   <meta name="twitter:card" content="summary_large_image" />
 
-  <link rel="preload" as="image" href="/frames/01-lemn-oglinda/desktop/0001.webp" media="(min-aspect-ratio: 1/1)" />
-  <link rel="preload" as="image" href="/frames/01-lemn-oglinda/mobile/0001.webp" media="(max-aspect-ratio: 1/1)" />
+  <link rel="preload" as="image" href="/frames/desktop/0001.webp" media="(min-aspect-ratio: 1/1)" />
+  <link rel="preload" as="image" href="/frames/mobile/0001.webp" media="(max-aspect-ratio: 1/1)" />
   <!--JSONLD-->
 </head>
 <body>
@@ -49,72 +49,52 @@
 
   <main id="top">
     <!-- ───────── Povestea: un singur canvas lipit, 5 clipuri în continuare ───────── -->
-    <section class="story" id="poveste" aria-label="Povestea AMADORA, de la lemn la acasă">
+    <section class="story" id="poveste" aria-label="Povestea Oglinzii Chevron, de la lumină la acasă">
       <div class="stage">
         <canvas class="stage__canvas" id="canvas" aria-hidden="true"></canvas>
         <div class="stage__stills" id="stills" aria-hidden="true"></div>
         <div class="stage__shade" id="shade" aria-hidden="true"></div>
 
-        <!-- 1. HERO -->
-        <div class="panel panel--hero" data-panel="hero">
+        <!-- 1. LUMINA -->
+        <div class="panel panel--hero" data-panel="lumina">
+          <p class="hero__eyebrow reveal">AMADORA · Lemn, formă și caracter.</p>
           <h1 class="hero__title">
-            <span class="line"><span class="reveal">Lemn, formă</span></span>
-            <span class="line"><span class="reveal"><em>și caracter.</em></span></span>
+            <span class="line"><span class="reveal">Lumina găsește</span></span>
+            <span class="line"><span class="reveal"><em>lemnul.</em></span></span>
           </h1>
-          <p class="hero__caption reveal">Oglinzi, măsuțe și seturi de șah lucrate manual</p>
+          <p class="hero__caption reveal">Oglinzi geometrice din stejar, lucrate manual</p>
           <div class="cue" aria-hidden="true"><span>Derulează</span><i></i></div>
         </div>
 
-        <!-- 2. OGLINDA -->
-        <article class="panel panel--side panel--right" data-panel="oglinda" aria-labelledby="t-oglinda">
-          <p class="eyebrow reveal">Oglinzi geometrice</p>
-          <h2 class="panel__title reveal" id="t-oglinda" data-product="oglinda.name">Oglinda Chevron</h2>
-          <p class="panel__text reveal">Lamele de stejar natural, așezate una câte una. <span data-product="oglinda.size">80 × 60 cm</span>.</p>
-          <ul class="specs reveal" aria-label="Detalii oglindă">
-            <li>Stejar natural &amp; pin</li>
-            <li>Chevron crem, maro, bleumarin</li>
-            <li>Ramă argintie</li>
-          </ul>
-          <div class="buy reveal">
-            <span class="price"><span data-product="oglinda.price">380</span> lei</span>
-            <a class="btn btn--gold" data-link="oglinda" href="#colectie">Vezi oglinda</a>
+        <!-- 2. ADÂNCIMEA -->
+        <article class="panel panel--side panel--right" data-panel="adancime" aria-labelledby="t-adancime">
+          <h2 class="panel__title reveal" id="t-adancime">Fiecare lamelă, <em>așezată de mână.</em></h2>
+          <div class="spec reveal" aria-label="Specificații Oglinda Chevron">
+            <p class="spec__name" data-product="oglinda.name">Oglinda Chevron</p>
+            <ul class="spec__list">
+              <li>Stejar natural &amp; pin</li>
+              <li>Chevron crem, maro, bleumarin</li>
+              <li>Ramă argintie</li>
+              <li data-product="oglinda.size">80 × 60 cm</li>
+            </ul>
+            <div class="buy">
+              <span class="price"><span data-product="oglinda.price">380</span> lei</span>
+              <a class="btn btn--gold" data-link="oglinda" href="#colectie">Vezi oglinda</a>
+            </div>
           </div>
         </article>
 
-        <!-- 3. TRANZIȚIE -->
-        <div class="panel panel--center" data-panel="tranzitie">
-          <p class="quote reveal">Fiecare piesă are o poveste.</p>
+        <!-- 3. REFLEXIA -->
+        <div class="panel panel--center" data-panel="reflexie">
+          <h2 class="quote"><span class="line"><span class="reveal">O oglindă care reflectă</span></span> <span class="line"><span class="reveal"><em>mai mult decât camera.</em></span></span></h2>
         </div>
 
-        <!-- 4. RĂȘINA -->
-        <article class="panel panel--side panel--left" data-panel="rasina" aria-labelledby="t-rasina">
-          <p class="eyebrow eyebrow--pink reveal">Rășină turnată manual</p>
-          <h2 class="panel__title reveal" id="t-rasina">Rășină, glitter <em>și răbdare.</em></h2>
-          <p class="panel__text reveal">Fiecare piesă e turnată de mână, strat cu strat, în forme mici. Glitterul se așază cum vrea el, așa că nu există două piese la fel. Apoi urmează zile de întărire și șlefuire, până când rășina prinde lumina ca sticla.</p>
-        </article>
-
-        <!-- 5. ȘAHUL -->
-        <article class="panel panel--side panel--right" data-panel="sah" aria-labelledby="t-sah">
-          <p class="badge reveal">Ideal pentru cadou</p>
-          <h2 class="panel__title reveal" id="t-sah"><span data-product="sah.name">Setul de șah Roz &amp; Mov</span></h2>
-          <p class="panel__text reveal">Piese de șah și dame din rășină cu glitter, lucrate manual.</p>
-          <dl class="facts reveal">
-            <div><dt>Regele</dt><dd>68 mm</dd></div>
-            <div><dt>Tabla din vinil</dt><dd>28 × 28 cm, rulabilă</dd></div>
-            <div><dt>Cutia cadou</dt><dd>18 × 12 × 12 cm</dd></div>
-          </dl>
-          <div class="buy reveal">
-            <span class="price price--pink"><span data-product="sah.price">160</span> lei</span>
-            <a class="btn btn--pink" data-link="sah" href="#colectie">Comandă</a>
-          </div>
-        </article>
-
-        <!-- 6. FINALE -->
-        <div class="panel panel--final" data-panel="final">
+        <!-- 4. ACASĂ -->
+        <div class="panel panel--final" data-panel="acasa">
           <h2 class="final__title"><span class="line"><span class="reveal">Acasă,</span></span> <span class="line"><span class="reveal"><em>cu caracter.</em></span></span></h2>
           <div class="final__ctas reveal">
-            <a class="btn btn--gold" href="#colectie">Vezi colecția</a>
-            <a class="btn btn--ghost" href="#contact">Scrie-ne</a>
+            <a class="btn btn--gold" data-link="oglinda" href="#colectie">Comandă oglinda</a>
+            <a class="btn btn--ghost" data-link="whatsapp" href="#contact">Dimensiuni personalizate? Scrie-ne</a>
           </div>
         </div>
 
@@ -127,43 +107,35 @@
       <section class="section" id="colectie" aria-labelledby="h-colectie">
         <header class="section__head">
           <p class="kicker">Colecția</p>
-          <h2 id="h-colectie">Piese lucrate manual, <em>în serie mică.</em></h2>
+          <h2 id="h-colectie">Oglinzi lucrate manual, <em>în serie mică.</em></h2>
         </header>
 
-        <div class="featured">
-          <article class="product">
-            <a class="product__media" data-link="oglinda" href="#">
-              <img src="/img/k2-oglinda-studio-800.webp" srcset="/img/k2-oglinda-studio-800.webp 800w, /img/k2-oglinda-studio-1600.webp 1600w" sizes="(min-width: 900px) 46vw, 92vw" width="800" height="452" loading="lazy" decoding="async" alt="Oglinda Chevron cu lamele din stejar, crem, maro și bleumarin, pe un perete întunecat" />
-            </a>
-            <div class="product__body">
-              <h3 data-product="oglinda.name">Oglinda Chevron</h3>
-              <p>Lamele de stejar natural și șipci de pin, model chevron stejar / crem / maro / albastru-gri / bleumarin, ramă argintie. <span data-product="oglinda.size">80 × 60 cm</span>.</p>
-              <div class="product__buy">
-                <span class="price"><span data-product="oglinda.price">380</span> lei</span>
-                <a class="btn btn--dark" data-link="oglinda" href="#">Vezi oglinda</a>
-              </div>
+        <article class="product product--wide">
+          <a class="product__media" data-link="oglinda" href="#">
+            <img src="/img/o-lumina-800.webp" srcset="/img/o-lumina-800.webp 800w, /img/o-lumina-1600.webp 1600w" sizes="(min-width: 900px) 58vw, 92vw" width="800" height="450" loading="lazy" decoding="async" alt="Oglinda Chevron cu lamele din stejar, crem, maro și bleumarin, luminată de o rază caldă pe un perete întunecat" />
+          </a>
+          <div class="product__body">
+            <p class="kicker">Oglinzi geometrice</p>
+            <h3 data-product="oglinda.name">Oglinda Chevron</h3>
+            <p>Lamele de stejar natural și șipci de pin, model chevron stejar / crem / maro / albastru-gri / bleumarin, ramă argintie.</p>
+            <ul class="spec__list spec__list--light">
+              <li>Stejar natural &amp; pin</li>
+              <li>Chevron crem, maro, bleumarin</li>
+              <li>Ramă argintie</li>
+              <li data-product="oglinda.size">80 × 60 cm</li>
+            </ul>
+            <div class="product__buy">
+              <span class="price"><span data-product="oglinda.price">380</span> lei</span>
+              <a class="btn btn--dark" data-link="oglinda" href="#">Vezi oglinda</a>
             </div>
-          </article>
-          <article class="product">
-            <a class="product__media" data-link="sah" href="#">
-              <img src="/img/k5-tabla-sah-800.webp" srcset="/img/k5-tabla-sah-800.webp 800w, /img/k5-tabla-sah-1600.webp 1600w" sizes="(min-width: 900px) 46vw, 92vw" width="800" height="452" loading="lazy" decoding="async" alt="Set complet de piese de șah din rășină roz cu glitter, așezate pe tablă" />
-              <span class="tag">Ideal pentru cadou</span>
-            </a>
-            <div class="product__body">
-              <h3 data-product="sah.name">Setul de șah Roz &amp; Mov</h3>
-              <p>Piese de șah și dame din rășină cu glitter, tablă din vinil rulabilă 28 × 28 cm, cutie cadou 18 × 12 × 12 cm. Regele are 68 mm.</p>
-              <div class="product__buy">
-                <span class="price"><span data-product="sah.price">160</span> lei</span>
-                <a class="btn btn--dark" data-link="sah" href="#">Comandă</a>
-              </div>
-            </div>
-          </article>
-        </div>
+            <a class="product__alt" data-link="whatsapp" href="#contact">Dimensiuni personalizate? Scrie-ne</a>
+          </div>
+        </article>
 
         <ul class="cats" aria-label="Categorii">
           <li class="cat">
             <a data-link="oglinzi" href="#">
-              <img src="/img/k6-living-800.webp" width="800" height="452" loading="lazy" decoding="async" alt="Oglindă geometrică din lemn pe peretele unui living luminos" />
+              <img src="/img/o-acasa-800.webp" width="800" height="450" loading="lazy" decoding="async" alt="Oglinda Chevron pe peretele unui interior însorit, deasupra unei console din lemn, lângă o vază cu pampas" />
               <span class="cat__label"><span>Oglinzi geometrice</span><i aria-hidden="true">→</i></span>
             </a>
           </li>
@@ -180,6 +152,49 @@
             </a>
           </li>
         </ul>
+
+        <p class="kicker more__kicker">Tot din atelier</p>
+        <article class="product product--wide product--alt">
+          <a class="product__media" data-link="sah" href="#">
+            <img src="/img/k5-tabla-sah-800.webp" srcset="/img/k5-tabla-sah-800.webp 800w, /img/k5-tabla-sah-1600.webp 1600w" sizes="(min-width: 900px) 46vw, 92vw" width="800" height="452" loading="lazy" decoding="async" alt="Set complet de piese de șah din rășină roz cu glitter, așezate pe tablă" />
+            <span class="tag">Ideal pentru cadou</span>
+          </a>
+          <div class="product__body">
+            <h3 data-product="sah.name">Setul de șah Roz &amp; Mov</h3>
+            <p>Piese de șah și dame din rășină cu glitter, tablă din vinil rulabilă 28 × 28 cm, cutie cadou 18 × 12 × 12 cm. Regele are 68 mm.</p>
+            <div class="product__buy">
+              <span class="price"><span data-product="sah.price">160</span> lei</span>
+              <a class="btn btn--dark" data-link="sah" href="#">Comandă</a>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="section steps" id="cum-se-face" aria-labelledby="h-steps">
+        <header class="section__head">
+          <p class="kicker">Cum se face o oglindă</p>
+          <h2 id="h-steps">Din lamele, <em>cu mâna.</em></h2>
+        </header>
+        <ol class="steps__list">
+          <li class="step">
+            <img src="/img/o-pas-lamele-800.webp" width="800" height="450" loading="lazy" decoding="async" alt="Lumină caldă peste lamelele de stejar ale oglinzii" />
+            <span class="step__n">01</span>
+            <h3>Alegem lamelele</h3>
+            <p>Alegem fiecare lamelă după fibră și culoare.</p>
+          </li>
+          <li class="step">
+            <img src="/img/o-pas-slefuit-800.webp" width="800" height="450" loading="lazy" decoding="async" alt="Muchiile lamelelor de stejar și rama argintie, văzute din lateral" />
+            <span class="step__n">02</span>
+            <h3>Le tăiem și le șlefuim</h3>
+            <p>O tăiem și o șlefuim.</p>
+          </li>
+          <li class="step">
+            <img src="/img/o-pas-asezat-800.webp" width="800" height="450" loading="lazy" decoding="async" alt="Modelul chevron al oglinzii, închis complet în jurul ramei" />
+            <span class="step__n">03</span>
+            <h3>Le așezăm de mână</h3>
+            <p>O așezăm cu mâna, până când modelul se închide perfect.</p>
+          </li>
+        </ol>
       </section>
 
       <section class="section atelier" id="atelier" aria-labelledby="h-atelier">

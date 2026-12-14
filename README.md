@@ -1,8 +1,9 @@
 # AMADORA — site cinematic cu scrollytelling
 
-Landing page pentru [amadora.ro](https://amadora.ro): cinci clipuri legate într-o singură mișcare de cameră
-(lemn → oglindă → rășină → rege → tabla de șah → living), redate cadru cu cadru pe un `<canvas>` în funcție de scroll,
-urmate de partea de magazin pe fundal crem.
+Landing page pentru [amadora.ro](https://amadora.ro): povestea Oglinzii Chevron într-un singur plan continuu,
+dirijat de scroll (Lumina → Adâncimea → Reflexia → Acasă), redat cadru cu cadru pe un `<canvas>`, urmat de partea
+de magazin pe fundal crem: colecția (oglinzile primele, apoi setul de șah și măsuțele), „Cum se face o oglindă”,
+atelier și contact.
 
 Stack: Vite + TypeScript, GSAP + ScrollTrigger, Lenis. Site static, fără framework.
 
@@ -15,7 +16,8 @@ npm run build      # → dist/ (static, gata de urcat pe orice hosting)
 npm run preview    # servește dist/ local
 ```
 
-Lighthouse mobil (build de producție, local): performanță 90–92, accesibilitate 100, best practices 100, SEO 100.
+Lighthouse (build de producție, local): desktop 100 / 100 / 100 / 100; mobil 4G obișnuit (9 Mbps) LCP 0,8 s, scor 100;
+mobil „slow 4G” implicit (1,6 Mbps) performanță 92, LCP ~3,2 s (fonturile titlului). CLS 0.
 
 ## Unde se schimbă ce
 
@@ -35,40 +37,41 @@ dacă pui un endpoint (Formspree, WP REST etc.), trimite JSON prin POST.
 Necesită `ffmpeg` și `cwebp` (`brew install ffmpeg webp`).
 
 ```bash
-npm run frames                       # toate clipurile + imagini statice + og.jpg
-bash tools/extract-frames.sh 03-rasina-rege   # doar un clip
+npm run frames        # = bash tools/extract-frames.sh
 ```
+
+Sursele sunt în `03-video/`: `1-lumina.mp4`, `2-adancime.mp4`, `3-reflexie.mp4`, `4-acasa.mp4`
+(1920×1080, 25 fps, 8 s). Scriptul le lipește într-o singură secvență, cu un crossfade de 0,25 s (6 cadre) la
+fiecare joncțiune. Nu sare cadre: primul cadru al clipului următor e cel mai apropiat de ultimul cadru al celui
+anterior, iar săritul a 3 cadre producea un salt vizibil.
 
 Rezultat:
 
-- `public/frames/<clip>/desktop/0001.webp …` lățime 1276 px (lățimea nativă a sursei), 24 fps
-- `public/frames/<clip>/mobile/0001.webp …` 800×600 (4:3, decupaj central), 15 fps
-- `public/frames/manifest.json` numărul de cadre per clip (citit de `main.ts`)
-- `public/img/k*-{1600,800}.webp` cadrele-cheie din `02-cadre-cheie/` (postere, fallback, produse)
-- `public/og.jpg` imaginea Open Graph
+- `public/frames/desktop/0001.webp …` 1920×1080, 24 fps, q 78 (~43 MB în total)
+- `public/frames/mobile/0001.webp …` 540×960 (9:16, centrat pe oglindă), 24 fps (~15 MB)
+- `public/frames/manifest.json` număr de cadre și cadrul de început al fiecărui capitol
+- `public/img/o-*-{1600,800}.webp` cadre statice: capitolele (reduced motion), colecția, „Cum se face”
+- `public/og.jpg` Open Graph = reflexia din clipul 3
 
-De ce nu 1600 px / 9:16, cum cerea briefing-ul: sursele au 1276×720, deci 1600 px ar fi fost upscale
-(mai mulți KB, zero detaliu). Pe telefon, un decupaj 9:16 tăia oglinda și tabla de șah, așa că pe ecranele
-portret cadrul 4:3 e desenat în partea de sus, cu fade în fundal, iar textul stă dedesubt.
+Imaginile `public/img/k*` (rășină, rege, tabla de șah, living) vin din vechea poveste și sunt folosite doar în
+colecție. Regenerează-le din `02-cadre-cheie/` doar dacă se schimbă.
 
 ## Înlocuirea unui clip
 
-1. Pune noul fișier în `03-video/` cu **același nume** (ex. `03-video/04-tabla-sah.mp4`).
-   Primul cadru trebuie să fie identic cu ultimul cadru al clipului anterior, iar ultimul cu primul al celui următor,
-   altfel se vede tăietura.
-2. `bash tools/extract-frames.sh 04-tabla-sah`
-3. Dacă s-a schimbat durata, ajustează momentele textelor în `PANELS` din `src/main.ts`.
-4. Dacă vrei alt poster/fallback, înlocuiește PNG-ul din `02-cadre-cheie/` și rulează `npm run frames`.
-
-Pentru un clip în plus: adaugă numele în `CLIPS` (în `tools/extract-frames.sh` și `src/main.ts`), un cadru-cheie în
-`STILLS`, și mărește înălțimea `.story` din `src/style.css` (`calc(<nr clipuri> * 250vh + 100vh)`).
+1. Pune noul fișier în `03-video/` cu **același nume**. Primul cadru trebuie să continue ultimul cadru al clipului
+   anterior, altfel crossfade-ul nu mai ascunde tăietura.
+2. `npm run frames`
+3. Dacă s-a schimbat durata, verifică momentele textelor în `PANELS` din `src/main.ts` (unități de capitol, 0–4).
 
 ## Cum funcționează
 
-- Loader: se încarcă toate cadrele clipului 1, apoi apare hero-ul.
-- Clipul următor se preîncarcă la primul gest de scroll; pe parcurs, se încarcă mereu clipul curent și cel următor.
-  Dacă un cadru nu e încă gata, se afișează cel mai apropiat încărcat sau cadrul-cheie.
-- `prefers-reduced-motion`: fără canvas și fără smooth scroll; cadrele-cheie apar cu cross-fade, iar textele doar apar.
+- Loader: se încarcă primele 12 cadre, apoi apare hero-ul.
+- La primul gest de scroll (sau după 5 s), restul filmului se încarcă în fundal: întâi un cadru din 12 pe tot filmul,
+  apoi tot mai des; cadrele de imediat după poziția curentă au prioritate. Dacă un cadru nu e încă gata, se afișează
+  cel mai apropiat cadru încărcat sau imaginea statică a capitolului.
+- Pin: 750vh, scrub 0,5, Lenis.
+- Pe telefoane mai înalte decât 9:16, cadrul se potrivește pe lățime (oglinda rămâne întreagă) și se topește în fundal.
+- `prefers-reduced-motion`: fără canvas și fără smooth scroll; cele 4 imagini statice apar cu cross-fade.
 - La build, CSS-ul e pus inline în HTML și fonturile titlurilor au preload (vezi `vite.config.ts`).
 
 ## De confirmat cu clientul
