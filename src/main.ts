@@ -69,37 +69,86 @@ function frameAt(p: number) {
   const b = k + 1 < TOTAL ? M.chapters[k + 1] : M.count - 1;
   return Math.max(0, Math.min(M.count - 1, Math.round(a + (p - k) * (b - a))));
 }
-const FIRST = 12; // cadre încărcate înainte să dispară loader-ul (0,5 s de film; restul vin imediat după)
+const FIRST = 12; // cadre încărcate înainte să dispară loader-ul (0,8 s de film; restul vin imediat după)
 type Size = 'desktop' | 'mobile';
 const sizeFor = (): Size => (innerWidth / innerHeight < 1 ? 'mobile' : 'desktop');
+/** rezoluția cadrelor (vezi tools/extract-frames.sh) */
+const FRAME: Record<Size, [number, number]> = { desktop: [1280, 720], mobile: [540, 960] };
+// Fereastra de cadre decodate în jurul poziției curente. Restul stau comprimate (blob, ~25 KB),
+// altfel 1178 de cadre decodate ar însemna gigaocteți de memorie, iar browserul le-ar re-decoda
+// pe firul principal chiar în timpul scroll-ului (de aici sacadarea).
+const AHEAD = 36;
+const BEHIND = 16;
+type Frame = ImageBitmap | HTMLImageElement;
+const dims = (f: Frame) => (f instanceof HTMLImageElement ? [f.naturalWidth, f.naturalHeight] : [f.width, f.height]);
 
 class Sequence {
-  imgs: (HTMLImageElement | undefined)[];
+  blobs: (Blob | undefined)[];
+  bitmaps = new Map<number, ImageBitmap>();
+  decoding = new Set<number>();
   requested: Uint8Array;
   order: number[] = [];
   cursor = 0;
-  /** cadrul afișat acum: încărcarea preferă fereastra de după el */
+  /** cadrul afișat acum: încărcarea și decodarea preferă fereastra din jurul lui */
   current = 0;
+  dir = 1;
   running = false;
   onFrame?: (i: number) => void;
   constructor(public size: Size, public count: number) {
-    this.imgs = new Array(count);
+    this.blobs = new Array(count);
     this.requested = new Uint8Array(count);
     // întâi începutul, apoi pase tot mai dese peste tot filmul: orice poziție are repede un cadru apropiat
     const seen = new Set<number>();
     const push = (i: number) => { if (i < count && !seen.has(i)) { seen.add(i); this.order.push(i); } };
     for (let i = 0; i < FIRST; i++) push(i);
-    for (const step of [12, 6, 3, 1]) for (let i = 0; i < count; i += step) push(i);
+    for (const step of [16, 8, 4, 2, 1]) for (let i = 0; i < count; i += step) push(i);
   }
   src(i: number) { return `/frames/${this.size}/${String(i + 1).padStart(4, '0')}.webp`; }
   async fetch(i: number) {
     this.requested[i] = 1;
-    const img = new Image();
-    img.src = this.src(i);
-    try { await img.decode(); this.imgs[i] = img; this.onFrame?.(i); } catch { /* rămâne fallback */ }
+    try {
+      const r = await fetch(this.src(i));
+      if (!r.ok) return;
+      this.blobs[i] = await r.blob();
+      if (this.inWindow(i)) this.pump();
+    } catch { /* rămâne cadrul vecin */ }
+  }
+  inWindow(i: number) {
+    const d = (i - this.current) * this.dir;
+    return d >= -BEHIND && d <= AHEAD;
+  }
+  /** decodează (în afara firului principal) cadrele din fereastră, cele mai apropiate întâi; eliberează restul */
+  pump() {
+    for (const [i, bmp] of this.bitmaps) if (!this.inWindow(i)) { bmp.close(); this.bitmaps.delete(i); }
+    if (this.decoding.size >= 3) return;
+    for (let d = 0; d <= AHEAD; d++) {
+      for (const i of d ? [this.current + d * this.dir, this.current - d * this.dir] : [this.current]) {
+        if (i < 0 || i >= this.count || !this.inWindow(i)) continue;
+        const blob = this.blobs[i];
+        if (!blob || this.bitmaps.has(i) || this.decoding.has(i)) continue;
+        this.decoding.add(i);
+        createImageBitmap(blob)
+          .then((bmp) => {
+            if (this.inWindow(i)) { this.bitmaps.set(i, bmp); this.onFrame?.(i); } else bmp.close();
+          })
+          .catch(() => {})
+          .finally(() => { this.decoding.delete(i); this.pump(); });
+        if (this.decoding.size >= 3) return;
+      }
+    }
+  }
+  setCurrent(i: number) {
+    if (i === this.current) return;
+    this.dir = i >= this.current ? 1 : -1;
+    this.current = i;
+    this.pump();
   }
   next(): number {
-    for (let i = this.current; i < Math.min(this.count, this.current + 30); i++) if (!this.requested[i]) return i;
+    // întâi ce urmează în direcția de scroll, apoi pasele peste tot filmul
+    for (let d = 0; d < 40; d++) {
+      const i = this.current + d * this.dir;
+      if (i >= 0 && i < this.count && !this.requested[i]) return i;
+    }
     while (this.cursor < this.order.length) {
       const i = this.order[this.cursor++];
       if (!this.requested[i]) return i;
@@ -113,19 +162,25 @@ class Sequence {
       for (let i = idx.shift(); i !== undefined; i = idx.shift()) { await this.fetch(i); onProgress(++done, FIRST); }
     };
     await Promise.all(Array.from({ length: 6 }, worker));
+    // primul cadru trebuie să fie gata decodat când dispare loader-ul
+    const b = this.blobs[0];
+    if (b && !this.bitmaps.has(0)) try { this.bitmaps.set(0, await createImageBitmap(b)); } catch { /* fallback still */ }
   }
   start() {
     if (this.running) return;
     this.running = true;
     const worker = async () => { for (let i = this.next(); i >= 0; i = this.next()) await this.fetch(i); };
-    for (let k = 0; k < 6; k++) worker();
+    for (let k = 0; k < 8; k++) worker();
   }
-  nearest(i: number) {
-    for (let d = 0; d < this.count; d++) {
-      const a = this.imgs[i - d] ?? this.imgs[i + d];
-      if (a) return a;
-    }
+  /** cadrul exact dacă e decodat, altfel cel mai apropiat decodat */
+  get(i: number): ImageBitmap | undefined {
+    const exact = this.bitmaps.get(i);
+    if (exact) return exact;
+    let best: ImageBitmap | undefined, bd = Infinity;
+    for (const [k, b] of this.bitmaps) { const d = Math.abs(k - i); if (d < bd) { bd = d; best = b; } }
+    return best;
   }
+  dispose() { for (const b of this.bitmaps.values()) b.close(); this.bitmaps.clear(); }
 }
 
 class Player {
@@ -134,7 +189,7 @@ class Player {
   size!: Size;
   stills: HTMLImageElement[] = [];
   p = 0;
-  last?: HTMLImageElement;
+  last?: Frame;
   constructor(public canvas: HTMLCanvasElement) {
     this.ctx = canvas.getContext('2d', { alpha: false })!;
     this.setSize(sizeFor());
@@ -143,6 +198,7 @@ class Player {
   setSize(size: Size) {
     if (size === this.size) return false;
     const wasRunning = this.seq?.running;
+    this.seq?.dispose();
     this.size = size;
     this.stills = [];
     this.seq = new Sequence(size, M.count);
@@ -152,9 +208,14 @@ class Player {
   }
   frame() { return frameAt(this.p); }
   resize() {
-    const dpr = Math.min(devicePixelRatio || 1, 2);
-    this.canvas.width = Math.round(innerWidth * dpr);
-    this.canvas.height = Math.round(innerHeight * dpr);
+    // canvas-ul nu are nevoie de mai mulți pixeli decât cadrul însuși: pe ecranele retina
+    // un canvas 2× ar însemna de 4 ori mai mult de desenat la fiecare pas de scroll, fără câștig vizibil
+    const [fw, fh] = FRAME[this.size];
+    const cover = Math.max(innerWidth / fw, innerHeight / fh); // px CSS per pixel de cadru
+    const scale = Math.min(devicePixelRatio || 1, Math.max(1, 1 / cover));
+    this.canvas.width = Math.round(innerWidth * scale);
+    this.canvas.height = Math.round(innerHeight * scale);
+    this.ctx.imageSmoothingQuality = 'high';
     this.last = undefined;
     this.draw(this.p, true);
   }
@@ -171,13 +232,13 @@ class Player {
   draw(p: number, force = false) {
     this.p = p;
     const fi = this.frame();
-    this.seq.current = fi;
-    const img = this.seq.imgs[fi] ?? this.seq.nearest(fi) ?? this.still(Math.min(TOTAL - 1, Math.floor(p)));
+    this.seq.setCurrent(fi);
+    const img: Frame | undefined = this.seq.get(fi) ?? this.still(Math.min(TOTAL - 1, Math.floor(p)));
     if (!img || (img === this.last && !force)) return;
     this.last = img;
     const { width: cw, height: ch } = this.canvas;
     const ctx = this.ctx;
-    const iw = img.naturalWidth, ih = img.naturalHeight;
+    const [iw, ih] = dims(img);
     // telefoane mai înalte decât 9:16: cadrul se potrivește pe lățime (oglinda rămâne întreagă),
     // iar sus/jos se topește în fundal
     if (this.size === 'mobile' && cw / ch < (iw / ih) * 0.96) {

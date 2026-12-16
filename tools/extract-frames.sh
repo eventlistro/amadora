@@ -8,8 +8,8 @@
 # Versiunea veche, cu 4 clipuri din 03-video/, e în tools/extract-frames-v1.sh.
 #
 # Ieșire:
-#   public/frames/desktop/0001.webp …   1600 px lățime, q 74
-#   public/frames/mobile/0001.webp  …   540×960 (9:16, decupaj centrat), q 72
+#   public/frames/desktop/0001.webp …   1280 px lățime, q 70 (canvas-ul nu e desenat la rezoluție retina, vezi main.ts)
+#   public/frames/mobile/0001.webp  …   540×960 (9:16, decupaj centrat), q 66
 #   public/frames/manifest.json         număr de cadre + cadrul de început al fiecărui capitol (= clip)
 #   public/img/f-NN-{1600,800}.webp     un cadru static pe capitol (reduced motion, secțiunea „Cum se face”)
 #   public/og.jpg                       Open Graph = oglinda pe perete (clipul 7)
@@ -51,10 +51,10 @@ to_webp() { # <dir> <quality>
 }
 
 rm -rf "$OUT"; mkdir -p "$OUT/desktop" "$OUT/mobile"
-ffmpeg -v error -y "${inputs[@]}" -filter_complex "${pre}${filter}[$prev]fps=$FPS,split=2[d][m];[d]scale=1600:-2:flags=lanczos[dd];[m]crop=ih*9/16:ih:(iw-ih*9/16)/2:0,scale=540:960:flags=lanczos[mm]" \
+ffmpeg -v error -y "${inputs[@]}" -filter_complex "${pre}${filter}[$prev]fps=$FPS,split=2[d][m];[d]scale=1280:-2:flags=lanczos[dd];[m]crop=ih*9/16:ih:(iw-ih*9/16)/2:0,scale=540:960:flags=lanczos[mm]" \
   -map "[dd]" "$OUT/desktop/%04d.png" -map "[mm]" "$OUT/mobile/%04d.png"
-to_webp "$OUT/desktop" 74
-to_webp "$OUT/mobile" 72
+to_webp "$OUT/desktop" 70
+to_webp "$OUT/mobile" 66
 n=$(ls "$OUT/desktop" | wc -l | tr -d ' ')
 printf '{\n  "count": %s,\n  "fps": %s,\n  "chapters": [0, %s]\n}\n' "$n" "$FPS" "$(IFS=,; echo "${junctions[*]}" | sed 's/,/, /g')" > "$OUT/manifest.json"
 echo "✓ $n cadre — desktop $(du -sh "$OUT/desktop" | cut -f1), mobil $(du -sh "$OUT/mobile" | cut -f1)"
