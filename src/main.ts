@@ -25,7 +25,29 @@ function bindConfig() {
     a.href = href;
     if (/^https?:/.test(href)) { a.target = '_blank'; a.rel = 'noopener'; }
     if (a.dataset.link === 'email') a.textContent = SITE.email;
+    // mesaj precompletat pe produs (doar când există număr de WhatsApp)
+    if (a.dataset.link === 'whatsapp' && a.dataset.wa && SITE.whatsapp) a.href = whatsappLink(a.dataset.wa);
   });
+  // culorile oglinzii geometrice: schimbă poza
+  const media = document.querySelector<HTMLImageElement>('#oglindaMedia img');
+  $$<HTMLButtonElement>('.swatch').forEach((b) =>
+    b.addEventListener('click', () => {
+      if (!media) return;
+      const n = b.dataset.img!;
+      $$('.swatch').forEach((x) => { x.classList.toggle('is-on', x === b); x.setAttribute('aria-pressed', String(x === b)); });
+      media.style.opacity = '0';
+      const next = new Image();
+      next.srcset = `/img/p-${n}-700.webp 700w, /img/p-${n}-1400.webp 1400w`;
+      next.sizes = media.sizes;
+      next.src = `/img/p-${n}-700.webp`;
+      next.decode().catch(() => {}).then(() => {
+        media.srcset = next.srcset;
+        media.src = next.src;
+        media.alt = `Oglinda geometrică din lamele de stejar, varianta ${b.textContent!.trim().toLowerCase()}`;
+        media.style.opacity = '1';
+      });
+    }),
+  );
   $$('[data-product]').forEach((el) => {
     const [k, f] = el.dataset.product!.split('.') as [keyof typeof PRODUCTS, string];
     const v = (PRODUCTS[k] as Record<string, string | number>)[f];
@@ -34,11 +56,19 @@ function bindConfig() {
 }
 
 /* ───────────────────────── secvența de cadre ───────────────────────── */
-// Un singur plan continuu: 4 clipuri lipite cu crossfade (vezi tools/extract-frames.sh).
+// Un singur plan continuu: 10 clipuri lipite cu crossfade (vezi tools/extract-frames.sh).
+// 1–6: cum se face o oglindă · 7–10: oglinzi, măsuțe, șah
 const M = manifest as { count: number; fps: number; chapters: number[] };
-const TOTAL = 4; // capitole: Lumina, Adâncimea, Reflexia, Acasă
+const TOTAL = M.chapters.length; // o unitate de scroll = un clip
 // cadre statice pentru fiecare capitol (fallback + reduced motion)
-const STILLS = ['o-lumina', 'o-adancime', 'o-reflexie', 'o-acasa'];
+const STILLS = Array.from({ length: TOTAL }, (_, i) => `f-${String(i + 1).padStart(2, '0')}`);
+/** p ∈ [0, TOTAL] → cadrul din film (pe bucăți: fiecare capitol acoperă exact clipul lui) */
+function frameAt(p: number) {
+  const k = Math.min(TOTAL - 1, Math.max(0, Math.floor(p)));
+  const a = M.chapters[k];
+  const b = k + 1 < TOTAL ? M.chapters[k + 1] : M.count - 1;
+  return Math.max(0, Math.min(M.count - 1, Math.round(a + (p - k) * (b - a))));
+}
 const FIRST = 12; // cadre încărcate înainte să dispară loader-ul (0,5 s de film; restul vin imediat după)
 type Size = 'desktop' | 'mobile';
 const sizeFor = (): Size => (innerWidth / innerHeight < 1 ? 'mobile' : 'desktop');
@@ -120,7 +150,7 @@ class Player {
     if (wasRunning) this.seq.start();
     return true;
   }
-  frame() { return Math.round((this.p / TOTAL) * (M.count - 1)); }
+  frame() { return frameAt(this.p); }
   resize() {
     const dpr = Math.min(devicePixelRatio || 1, 2);
     this.canvas.width = Math.round(innerWidth * dpr);
@@ -137,7 +167,7 @@ class Player {
     }
     return this.stills[i].complete && this.stills[i].naturalWidth ? this.stills[i] : undefined;
   }
-  /** p ∈ [0, 4] — o unitate = un capitol */
+  /** p ∈ [0, TOTAL] — o unitate = un capitol */
   draw(p: number, force = false) {
     this.p = p;
     const fi = this.frame();
@@ -173,20 +203,29 @@ class Player {
   }
 }
 
-/* ───────────────────────── panouri (în unități de capitol, 0–4) ───────────────────────── */
-// [intră, iese] — 'lumina' e vizibil de la început, 'acasa' rămâne până la final.
+/* ───────────────────────── panouri (în unități de capitol, 0–10) ───────────────────────── */
+// [intră, iese] — 'pregatire' e vizibil de la început, 'final' rămâne până la capăt.
 const PANELS: Record<string, [number, number]> = {
-  lumina: [-1, 0.72],
-  adancime: [1.06, 1.86],
-  reflexie: [2.14, 2.86],
-  acasa: [3.22, 99],
+  pregatire: [-1, 0.72],
+  decupare: [1.08, 1.86],
+  slefuire: [2.08, 2.86],
+  vopsire: [3.12, 3.88],
+  lipire: [4.1, 4.88],
+  oglinda: [5.3, 5.9],
+  variante: [6.1, 6.9],
+  mare: [7.12, 7.9],
+  masute: [8.08, 8.9],
+  sah: [9.06, 9.56],
+  final: [9.64, 99],
 };
 const SHOWN = 'inset(-20% -6% -20% -6%)'; // puțin peste margini, ca să nu taie italicele
 const HIDDEN = 'inset(-20% -6% 100% -6%)';
-// voal întunecat în spatele textului: [început, final, opacitate]
-const SHADE: [number, number, number][] = [
-  [0, 0.72, 0.55], [1.06, 1.86, 0.6], [2.14, 2.86, 0.5], [3.22, 4, 0.62],
-];
+// cadrele luminoase (oglinda mare, șahul) au nevoie de voal mai dens
+const SHADE_BY: Record<string, number> = { pregatire: 0.55, oglinda: 0.45, mare: 0.72, sah: 0.78, final: 0.85 };
+// voal întunecat în spatele textului: [început, final, opacitate] — aceleași intervale ca panourile
+const SHADE: [number, number, number][] = Object.entries(PANELS).map(([n, [a, b]]) => [
+  Math.max(0, a), Math.min(TOTAL, b), SHADE_BY[n] ?? 0.5,
+]);
 
 function buildTimeline(player: Player) {
   const tl = gsap.timeline({ defaults: { ease: 'power2.out' } });
@@ -211,12 +250,18 @@ function buildTimeline(player: Player) {
         .set(el, { autoAlpha: 0 }, tout);
     }
   }
-  let prev = 0;
-  for (const [a, b, o] of SHADE) {
-    tl.to(shade, { opacity: o, duration: Math.max(0.05, a - prev) * 0.6 }, Math.max(0, a - 0.15));
-    if (b < TOTAL) tl.to(shade, { opacity: 0.12, duration: 0.15 }, b);
-    prev = b;
-  }
+  // tween-uri care nu se suprapun: între două panouri apropiate voalul trece direct la valoarea următoare
+  let free = 0; // momentul de la care timeline-ul de voal e liber
+  SHADE.forEach(([a, b, o], i) => {
+    const start = Math.max(free, a - 0.15);
+    tl.to(shade, { opacity: o, duration: 0.15 }, start);
+    free = start + 0.15;
+    const next = SHADE[i + 1];
+    if (b < TOTAL && (!next || next[0] - b > 0.35)) {
+      tl.to(shade, { opacity: 0.12, duration: 0.15 }, Math.max(free, b));
+      free = Math.max(free, b) + 0.15;
+    }
+  });
   tl.to('.cue', { autoAlpha: 0, duration: 0.1 }, 0.06);
 
   ScrollTrigger.create({
@@ -319,7 +364,7 @@ function chrome(lenis?: Lenis) {
 /* ───────────────────────── shop reveals ───────────────────────── */
 function shopReveals() {
   if (reduced) return;
-  $$('.shop .section__head, .product, .cat, .step, .atelier__media, .atelier__text, .contact__intro, .form').forEach((el) => {
+  $$('.shop .section__head, .product, .card, .group__head, .step, .atelier__media, .atelier__text, .contact__intro, .form').forEach((el) => {
     gsap.from(el, {
       opacity: 0, y: 28, duration: 0.9, ease: 'power2.out',
       scrollTrigger: { trigger: el, start: 'top 88%', once: true },
@@ -380,7 +425,7 @@ async function boot() {
 
   if (!reduced) {
     // doar transform: titlul e deja pictat sub loader (LCP rapid)
-    gsap.from('[data-panel="lumina"] .reveal', { y: 36, duration: 1.4, stagger: 0.12, ease: 'power3.out', delay: 0.1 });
+    gsap.from('[data-panel="pregatire"] .reveal', { y: 36, duration: 1.4, stagger: 0.12, ease: 'power3.out', delay: 0.1 });
     gsap.from('.hdr', { opacity: 0, y: -12, duration: 1, delay: 0.6, ease: 'power2.out' });
   }
 }

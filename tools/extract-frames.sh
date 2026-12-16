@@ -1,27 +1,28 @@
 #!/usr/bin/env bash
-# Transformă cele 4 clipuri din 03-video/ într-o singură secvență de cadre WebP pentru scroll-scrub.
+# Transformă cele 10 clipuri din 04-video-nou/ într-o singură secvență de cadre WebP pentru scroll-scrub.
 #
 #   bash tools/extract-frames.sh      (sau: npm run frames)
 #
-# Clipurile sunt înlănțuite (fiecare pornește din ultimul cadru al celui dinainte). Primul cadru al
-# clipului următor e cel mai apropiat de ultimul cadru al celui anterior (am măsurat: SSIM 0,86–0,93,
-# față de 0,76–0,81 după 3 cadre), așa că nu sărim cadre; la fiecare joncțiune facem un crossfade
-# de 0,25 s (6 cadre la 24 fps) ca tranziția să nu se vadă.
+# Filmul: cum se face o oglindă (clipurile 1–6), apoi produsele (7–10). Între clipuri, crossfade de 0,25 s.
+# 15 fps (nu 24): ~80 s de film ar însemna altfel ~1900 de cadre; la scroll diferența nu se vede.
+# Versiunea veche, cu 4 clipuri din 03-video/, e în tools/extract-frames-v1.sh.
 #
 # Ieșire:
-#   public/frames/desktop/0001.webp …   1920×1080, 24 fps, q 78
-#   public/frames/mobile/0001.webp  …   540×960 (9:16, decupaj centrat pe oglindă), 24 fps, q 74
-#   public/frames/manifest.json         număr de cadre + cadrul de început al fiecărui capitol
-#   public/img/o-*-{1600,800}.webp      cadre statice (reduced motion, colecție, „Cum se face”)
-#   public/og.jpg                       Open Graph = reflexia din clipul 3
+#   public/frames/desktop/0001.webp …   1600 px lățime, q 74
+#   public/frames/mobile/0001.webp  …   540×960 (9:16, decupaj centrat), q 72
+#   public/frames/manifest.json         număr de cadre + cadrul de început al fiecărui capitol (= clip)
+#   public/img/f-NN-{1600,800}.webp     un cadru static pe capitol (reduced motion, secțiunea „Cum se face”)
+#   public/og.jpg                       Open Graph = oglinda pe perete (clipul 7)
 #
 # Necesită: ffmpeg, cwebp (brew install ffmpeg webp)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-SRC=03-video
-CLIPS=(1-lumina 2-adancime 3-reflexie 4-acasa)
-FPS=24
+SRC=04-video-nou
+CLIPS=(01-pregatire 02-decupare 03-slefuire 04-vopsire 05-lipire 06-oglinda 07-variante 08-oglinda-170 09-masute 10-sah)
+# secunda din fiecare clip folosită pentru cadrul static
+STILL_AT=(5.0 6.5 5.0 7.0 7.5 4.0 1.5 7.5 4.0 4.0)
+FPS=15
 FADE=0.25
 OUT=public/frames
 JOBS=$(sysctl -n hw.ncpu 2>/dev/null || nproc 2>/dev/null || echo 4)
@@ -32,14 +33,15 @@ for c in "${CLIPS[@]}"; do [[ -f "$SRC/$c.mp4" ]] || { echo "Lipsește $SRC/$c.m
 
 dur() { ffprobe -v error -show_entries format=duration -of csv=p=0 "$1"; }
 
-# lanț xfade: [0][1]xfade→[v1]; [v1][2]xfade→[v2]; …
-inputs=(); filter=""; prev="0:v"; t=0; junctions=()
+# lanț xfade: [0][1]xfade→[v1]; [v1][2]xfade→[v2]; …  (toate clipurile aduse întâi la același fps/format)
+inputs=(); pre=""; filter=""; prev="s0"; t=0; junctions=()
 for i in "${!CLIPS[@]}"; do
   inputs+=(-i "$SRC/${CLIPS[$i]}.mp4")
+  pre+="[$i:v]fps=25,scale=1920:1080,setsar=1,format=yuv420p[s$i];"
   d=$(dur "$SRC/${CLIPS[$i]}.mp4")
   if [[ $i -eq 0 ]]; then t=$d; continue; fi
   off=$(echo "$t - $FADE" | bc -l)
-  filter+="[$prev][$i:v]xfade=transition=fade:duration=$FADE:offset=$off[v$i];"
+  filter+="[$prev][s$i]xfade=transition=fade:duration=$FADE:offset=$off[v$i];"
   junctions+=("$(echo "($off + $FADE/2) * $FPS" | bc -l | xargs printf '%.0f')")
   prev="v$i"; t=$(echo "$off + $d" | bc -l)
 done
@@ -49,31 +51,24 @@ to_webp() { # <dir> <quality>
 }
 
 rm -rf "$OUT"; mkdir -p "$OUT/desktop" "$OUT/mobile"
-ffmpeg -v error -y "${inputs[@]}" -filter_complex "${filter}[$prev]fps=$FPS,split=2[d][m];[d]scale=1920:-2:flags=lanczos[dd];[m]crop=ih*9/16:ih:(iw-ih*9/16)/2:0,scale=540:960:flags=lanczos[mm]" \
+ffmpeg -v error -y "${inputs[@]}" -filter_complex "${pre}${filter}[$prev]fps=$FPS,split=2[d][m];[d]scale=1600:-2:flags=lanczos[dd];[m]crop=ih*9/16:ih:(iw-ih*9/16)/2:0,scale=540:960:flags=lanczos[mm]" \
   -map "[dd]" "$OUT/desktop/%04d.png" -map "[mm]" "$OUT/mobile/%04d.png"
-to_webp "$OUT/desktop" 78
-to_webp "$OUT/mobile" 74
+to_webp "$OUT/desktop" 74
+to_webp "$OUT/mobile" 72
 n=$(ls "$OUT/desktop" | wc -l | tr -d ' ')
 printf '{\n  "count": %s,\n  "fps": %s,\n  "chapters": [0, %s]\n}\n' "$n" "$FPS" "$(IFS=,; echo "${junctions[*]}" | sed 's/,/, /g')" > "$OUT/manifest.json"
 echo "✓ $n cadre — desktop $(du -sh "$OUT/desktop" | cut -f1), mobil $(du -sh "$OUT/mobile" | cut -f1)"
 cat "$OUT/manifest.json"
 
-# cadre statice: <nume> <clip> <secunda>
 mkdir -p public/img
-still() {
-  local tmp; tmp=$(mktemp -t amadora).png
-  ffmpeg -v error -y -ss "$3" -i "$SRC/$2.mp4" -frames:v 1 "$tmp"
-  cwebp -quiet -q 80 -resize 1600 0 "$tmp" -o "public/img/o-$1-1600.webp"
-  cwebp -quiet -q 76 -resize 800 0  "$tmp" -o "public/img/o-$1-800.webp"
+for i in "${!CLIPS[@]}"; do
+  nn=$(printf '%02d' $((i + 1)))
+  tmp=$(mktemp -t amadora).png
+  ffmpeg -v error -y -ss "${STILL_AT[$i]}" -i "$SRC/${CLIPS[$i]}.mp4" -frames:v 1 "$tmp"
+  cwebp -quiet -q 80 -resize 1600 0 "$tmp" -o "public/img/f-$nn-1600.webp"
+  cwebp -quiet -q 76 -resize 800 0  "$tmp" -o "public/img/f-$nn-800.webp"
   rm -f "$tmp"
-}
-still lumina    1-lumina    5.5    # capitolul 1: oglinda luminată din față
-still adancime  2-adancime  4.0    # capitolul 2: orbită, grosimea lamelelor
-still reflexie  3-reflexie  7.6    # capitolul 3: reflexia camerei însorite
-still acasa     4-acasa     3.2    # capitolul 4: oglinda în interior
-still pas-lamele 2-adancime 2.5    # „Cum se face”: lamelele chevron în lumină, din unghi
-still pas-slefuit 2-adancime 7.9   # „Cum se face”: muchiile lamelelor, de aproape
-still pas-asezat 1-lumina   7.6    # „Cum se face”: modelul chevron închis
-ffmpeg -v error -y -ss 7.6 -i "$SRC/3-reflexie.mp4" -frames:v 1 \
+done
+ffmpeg -v error -y -ss 1.5 -i "$SRC/07-variante.mp4" -frames:v 1 \
   -vf "scale=1200:630:force_original_aspect_ratio=increase,crop=1200:630" -q:v 3 public/og.jpg
 echo "✓ imagini statice + og.jpg"

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>AMADORA — Lemn, formă și caracter. Oglinzi, măsuțe și seturi de șah lucrate manual</title>
-  <meta name="description" content="Oglinzi geometrice din stejar, măsuțe river table și seturi de șah din rășină, lucrate manual în atelierul AMADORA. Piese unicat pentru o casă cu caracter." />
+  <meta name="description" content="Oglinzi geometrice din stejar, măsuțe de cafea din stejar și rășină, blaturi de lavoar, tablouri și seturi de șah din rășină, lucrate manual în atelierul AMADORA." />
   <meta name="theme-color" content="#0B0A09" />
   <link rel="canonical" href="https://amadora.ro/" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -13,12 +13,12 @@
   <meta property="og:locale" content="ro_RO" />
   <meta property="og:site_name" content="AMADORA" />
   <meta property="og:title" content="AMADORA — Lemn, formă și caracter." />
-  <meta property="og:description" content="Oglinzi geometrice din stejar, măsuțe river table și seturi de șah din rășină, lucrate manual." />
+  <meta property="og:description" content="Oglinzi geometrice din stejar, măsuțe din stejar și rășină și seturi de șah, lucrate manual." />
   <meta property="og:url" content="https://amadora.ro/" />
   <meta property="og:image" content="https://amadora.ro/og.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Oglinda Chevron din stejar, în care se reflectă o cameră însorită, cu perdele de in și pampas" />
+  <meta property="og:image:alt" content="Oglindă geometrică din lamele de stejar, pe un perete luminat de aplice aurii" />
   <meta name="twitter:card" content="summary_large_image" />
 
   <link rel="preload" as="image" href="/frames/desktop/0001.webp" media="(min-aspect-ratio: 1/1)" />
@@ -48,52 +48,126 @@
   </header>
 
   <main id="top">
-    <!-- ───────── Povestea: un singur canvas lipit, 5 clipuri în continuare ───────── -->
-    <section class="story" id="poveste" aria-label="Povestea Oglinzii Chevron, de la lumină la acasă">
+    <!-- ───────── Povestea: un singur canvas lipit, 10 clipuri în continuare ───────── -->
+    <!-- 1–6: cum se face o oglindă (pașii lui Cătălin) · 7–10: produsele și variantele lor -->
+    <section class="story" id="poveste" aria-label="Cum se face o oglindă AMADORA, apoi oglinzile, măsuțele și seturile de șah">
       <div class="stage">
         <canvas class="stage__canvas" id="canvas" aria-hidden="true"></canvas>
         <div class="stage__stills" id="stills" aria-hidden="true"></div>
         <div class="stage__shade" id="shade" aria-hidden="true"></div>
 
-        <!-- 1. LUMINA -->
-        <div class="panel panel--hero" data-panel="lumina">
+        <!-- 1. PREGĂTIREA LAMELELOR -->
+        <div class="panel panel--hero" data-panel="pregatire">
           <p class="hero__eyebrow reveal">AMADORA · Lemn, formă și caracter.</p>
           <h1 class="hero__title">
-            <span class="line"><span class="reveal">Lumina găsește</span></span>
-            <span class="line"><span class="reveal"><em>lemnul.</em></span></span>
+            <span class="line"><span class="reveal">Totul începe</span></span>
+            <span class="line"><span class="reveal">cu o <em>lamelă.</em></span></span>
           </h1>
-          <p class="hero__caption reveal">Oglinzi geometrice din stejar, lucrate manual</p>
+          <p class="hero__caption reveal">Cum se face o oglindă, pas cu pas</p>
           <div class="cue" aria-hidden="true"><span>Derulează</span><i></i></div>
         </div>
 
-        <!-- 2. ADÂNCIMEA -->
-        <article class="panel panel--side panel--right" data-panel="adancime" aria-labelledby="t-adancime">
-          <h2 class="panel__title reveal" id="t-adancime">Fiecare lamelă, <em>așezată de mână.</em></h2>
-          <div class="spec reveal" aria-label="Specificații Oglinda Chevron">
-            <p class="spec__name" data-product="oglinda.name">Oglinda Chevron</p>
+        <!-- 2. DECUPAREA -->
+        <article class="panel panel--side panel--left" data-panel="decupare" aria-labelledby="t-decupare">
+          <p class="eyebrow reveal">Pasul 1 · Pregătirea</p>
+          <h2 class="panel__title reveal" id="t-decupare">Pregătim lamelele <em>și le decupăm.</em></h2>
+          <p class="panel__text reveal">Alegem stejarul după fibră, apoi tăiem fiecare lamelă la unghi, ca modelul să se închidă perfect la colțuri.</p>
+        </article>
+
+        <!-- 3. ȘLEFUIREA -->
+        <article class="panel panel--side panel--right" data-panel="slefuire" aria-labelledby="t-slefuire">
+          <p class="eyebrow reveal">Pasul 2 · Șlefuirea</p>
+          <h2 class="panel__title reveal" id="t-slefuire">Le șlefuim <em>una câte una.</em></h2>
+          <p class="panel__text reveal">Muchiile devin moi la atingere, iar fibra lemnului iese la suprafață.</p>
+        </article>
+
+        <!-- 4. VOPSIREA -->
+        <article class="panel panel--side panel--left" data-panel="vopsire" aria-labelledby="t-vopsire">
+          <p class="eyebrow reveal">Pasul 3 · Culoarea</p>
+          <h2 class="panel__title reveal" id="t-vopsire">Apoi le dăm <em>culoare.</em></h2>
+          <p class="panel__text reveal">Alb, negru, albastru, verde: o parte din lamele primesc culoare, restul rămân în stejar natur.</p>
+        </article>
+
+        <!-- 5. LIPIREA PE CADRU -->
+        <article class="panel panel--side panel--right" data-panel="lipire" aria-labelledby="t-lipire">
+          <p class="eyebrow reveal">Pasul 4 · Modelul</p>
+          <h2 class="panel__title reveal" id="t-lipire">Pe un cadru <em>de MDF.</em></h2>
+          <p class="panel__text reveal">Lipim lamelele de stejar pe cadru, una lângă alta, până când modelul geometric se închide.</p>
+        </article>
+
+        <!-- 6. BAGHETELE ȘI OGLINDA -->
+        <div class="panel panel--center" data-panel="oglinda">
+          <div>
+            <p class="eyebrow reveal">Pasul 5 · Finalul</p>
+            <h2 class="quote"><span class="line"><span class="reveal">Baghetele,</span></span> <span class="line"><span class="reveal"><em>apoi oglinda.</em></span></span></h2>
+          </div>
+        </div>
+
+        <!-- 7. OGLINDA GEOMETRICĂ — VARIANTE -->
+        <article class="panel panel--side panel--left" data-panel="variante" aria-labelledby="t-variante">
+          <p class="eyebrow reveal">Oglinzi geometrice</p>
+          <h2 class="panel__title reveal" id="t-variante">Același model, <em>altă culoare.</em></h2>
+          <div class="spec reveal" aria-label="Oglinda geometrică">
+            <p class="spec__name">Oglinda geometrică</p>
             <ul class="spec__list">
-              <li>Stejar natural &amp; pin</li>
-              <li>Chevron crem, maro, bleumarin</li>
-              <li>Ramă argintie</li>
-              <li data-product="oglinda.size">80 × 60 cm</li>
+              <li>Stejar pe cadru de MDF</li>
+              <li>80 × 60 cm</li>
+              <li>Natur, nuc, wenge, alun</li>
+              <li>Albastru-alb, verde-alb</li>
             </ul>
             <div class="buy">
-              <span class="price"><span data-product="oglinda.price">380</span> lei</span>
-              <a class="btn btn--gold" data-link="oglinda" href="#colectie">Vezi oglinda</a>
+              <a class="btn btn--gold" data-link="whatsapp" href="#contact">Cere prețul</a>
             </div>
           </div>
         </article>
 
-        <!-- 3. REFLEXIA -->
-        <div class="panel panel--center" data-panel="reflexie">
-          <h2 class="quote"><span class="line"><span class="reveal">O oglindă care reflectă</span></span> <span class="line"><span class="reveal"><em>mai mult decât camera.</em></span></span></h2>
-        </div>
+        <!-- 8. OGLINDA 170 × 70 -->
+        <article class="panel panel--side panel--right" data-panel="mare" aria-labelledby="t-mare">
+          <p class="eyebrow reveal">Oglinda de perete</p>
+          <h2 class="panel__title reveal" id="t-mare">Toată înălțimea, <em>170 × 70.</em></h2>
+          <div class="spec reveal" aria-label="Oglinda 170 × 70 cm">
+            <p class="spec__name">Oglinda 170 × 70 cm</p>
+            <ul class="spec__list">
+              <li>Lamele alb, negru și natur</li>
+              <li>Ramă neagră</li>
+            </ul>
+            <dl class="facts facts--gold">
+              <div><dt>Cu oglindă</dt><dd>899 lei</dd></div>
+              <div><dt>Doar rama</dt><dd>749 lei</dd></div>
+            </dl>
+          </div>
+        </article>
 
-        <!-- 4. ACASĂ -->
-        <div class="panel panel--final" data-panel="acasa">
+        <!-- 9. MĂSUȚELE -->
+        <article class="panel panel--side panel--left" data-panel="masute" aria-labelledby="t-masute">
+          <p class="eyebrow reveal">Măsuțe de cafea</p>
+          <h2 class="panel__title reveal" id="t-masute">Stejar, rășină <em>și picioare de metal.</em></h2>
+          <div class="spec reveal" aria-label="Măsuțele de cafea">
+            <p class="spec__name">100 × 60 × 42 cm</p>
+            <ul class="spec__list">
+              <li>Lamele de stejar, strat de rășină epoxidică</li>
+              <li>Picioare metalice detașabile</li>
+            </ul>
+            <dl class="facts facts--gold">
+              <div><dt>Hexagon</dt><dd>899 lei</dd></div>
+              <div><dt>Tricolor</dt><dd>699 lei</dd></div>
+              <div><dt>Geometric alb-negru</dt><dd>699 lei</dd></div>
+            </dl>
+          </div>
+        </article>
+
+        <!-- 10. ȘAHUL -->
+        <article class="panel panel--side panel--right" data-panel="sah" aria-labelledby="t-sah">
+          <p class="eyebrow reveal">Seturi de șah</p>
+          <h2 class="panel__title reveal" id="t-sah">Piese turnate <em>în rășină.</em></h2>
+          <p class="panel__text reveal">Douăsprezece combinații de culori, de la alb-negru la mov cu glitter și rășină transparentă cu foiță aurie. Cu tablă și dame.</p>
+        </article>
+
+        <!-- FINAL -->
+        <div class="panel panel--final" data-panel="final">
           <h2 class="final__title"><span class="line"><span class="reveal">Acasă,</span></span> <span class="line"><span class="reveal"><em>cu caracter.</em></span></span></h2>
           <div class="final__ctas reveal">
-            <a class="btn btn--gold" data-link="oglinda" href="#colectie">Comandă oglinda</a>
+            <a class="btn btn--gold" href="#colectie">Vezi colecția</a>
             <a class="btn btn--ghost" data-link="whatsapp" href="#contact">Dimensiuni personalizate? Scrie-ne</a>
           </div>
         </div>
@@ -107,64 +181,155 @@
       <section class="section" id="colectie" aria-labelledby="h-colectie">
         <header class="section__head">
           <p class="kicker">Colecția</p>
-          <h2 id="h-colectie">Oglinzi lucrate manual, <em>în serie mică.</em></h2>
+          <h2 id="h-colectie">Lucrate manual, <em>în serie mică.</em></h2>
         </header>
 
+        <!-- OGLINZI -->
+        <p class="kicker group__kicker">Oglinzi geometrice</p>
         <article class="product product--wide">
-          <a class="product__media" data-link="oglinda" href="#">
-            <img src="/img/o-lumina-800.webp" srcset="/img/o-lumina-800.webp 800w, /img/o-lumina-1600.webp 1600w" sizes="(min-width: 900px) 58vw, 92vw" width="800" height="450" loading="lazy" decoding="async" alt="Oglinda Chevron cu lamele din stejar, crem, maro și bleumarin, luminată de o rază caldă pe un perete întunecat" />
-          </a>
+          <div class="product__media product__media--tall" id="oglindaMedia">
+            <img src="/img/p-oglinda-natur-700.webp" srcset="/img/p-oglinda-natur-700.webp 700w, /img/p-oglinda-natur-1400.webp 1400w" sizes="(min-width: 900px) 46vw, 92vw" width="527" height="700" loading="lazy" decoding="async" alt="Oglinda geometrică din lamele de stejar natur, pe un perete deasupra unei comode" />
+          </div>
           <div class="product__body">
-            <p class="kicker">Oglinzi geometrice</p>
-            <h3 data-product="oglinda.name">Oglinda Chevron</h3>
-            <p>Lamele de stejar natural și șipci de pin, model chevron stejar / crem / maro / albastru-gri / bleumarin, ramă argintie.</p>
+            <h3>Oglinda geometrică</h3>
+            <p>Lamele de stejar decupate, șlefuite și vopsite de mână, lipite pe un cadru de MDF. Aceeași formă, în mai multe culori.</p>
             <ul class="spec__list spec__list--light">
-              <li>Stejar natural &amp; pin</li>
-              <li>Chevron crem, maro, bleumarin</li>
-              <li>Ramă argintie</li>
-              <li data-product="oglinda.size">80 × 60 cm</li>
+              <li>80 × 60 cm</li>
+              <li>Stejar pe cadru de MDF</li>
+              <li>Natur, nuc, wenge, alun</li>
             </ul>
+            <div class="swatches" role="group" aria-label="Alege culoarea oglinzii">
+              <button type="button" class="swatch is-on" data-img="oglinda-natur" aria-pressed="true"><i style="--c:#a87a4a"></i>Natur</button>
+              <button type="button" class="swatch" data-img="oglinda-albastru" aria-pressed="false"><i style="--c:#5f86b8"></i>Albastru-alb</button>
+              <button type="button" class="swatch" data-img="oglinda-verde" aria-pressed="false"><i style="--c:#4f9a82"></i>Verde-alb</button>
+            </div>
             <div class="product__buy">
-              <span class="price"><span data-product="oglinda.price">380</span> lei</span>
-              <a class="btn btn--dark" data-link="oglinda" href="#">Vezi oglinda</a>
+              <span class="price price--ask">Preț la cerere</span>
+              <a class="btn btn--dark" data-link="whatsapp" data-wa="Bună! Aș dori prețul pentru oglinda geometrică 80 × 60 cm." href="#contact">Cere prețul</a>
             </div>
             <a class="product__alt" data-link="whatsapp" href="#contact">Dimensiuni personalizate? Scrie-ne</a>
           </div>
         </article>
 
-        <ul class="cats" aria-label="Categorii">
-          <li class="cat">
-            <a data-link="oglinzi" href="#">
-              <img src="/img/o-acasa-800.webp" width="800" height="450" loading="lazy" decoding="async" alt="Oglinda Chevron pe peretele unui interior însorit, deasupra unei console din lemn, lângă o vază cu pampas" />
-              <span class="cat__label"><span>Oglinzi geometrice</span><i aria-hidden="true">→</i></span>
-            </a>
+        <article class="product product--wide product--alt">
+          <div class="product__media product__media--tall">
+            <img src="/img/p-oglinda-170-700.webp" srcset="/img/p-oglinda-170-700.webp 700w, /img/p-oglinda-170-1400.webp 1400w" sizes="(min-width: 900px) 46vw, 92vw" width="469" height="700" loading="lazy" decoding="async" alt="Oglindă de perete 170 × 70 cm cu ramă din lamele de stejar, albe și negre, într-un living" />
+          </div>
+          <div class="product__body">
+            <h3>Oglinda 170 × 70</h3>
+            <p>Oglindă pe toată înălțimea, cu ramă neagră și lamele de stejar natur, albe și negre.</p>
+            <dl class="opts">
+              <div><dt>Cu oglindă</dt><dd>899 lei</dd></div>
+              <div><dt>Doar rama</dt><dd>749 lei</dd></div>
+            </dl>
+            <div class="product__buy">
+              <span class="price">de la 749 lei</span>
+              <a class="btn btn--dark" data-link="whatsapp" data-wa="Bună! Mă interesează oglinda 170 × 70 cm." href="#contact">Comandă</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- MĂSUȚE -->
+        <div class="group__head">
+          <p class="kicker group__kicker">Măsuțe de cafea</p>
+          <p class="group__note">Lamele de stejar și rășină epoxidică, picioare metalice detașabile.</p>
+        </div>
+        <ul class="cards">
+          <li class="card">
+            <div class="card__media"><img src="/img/p-masa-hexagon-700.webp" srcset="/img/p-masa-hexagon-700.webp 700w, /img/p-masa-hexagon-1400.webp 1400w" sizes="(min-width: 1100px) 24vw, (min-width: 700px) 46vw, 92vw" width="700" height="466" loading="lazy" decoding="async" alt="Măsuță de cafea cu hexagoane din lamele de stejar, picioare metalice negre" /></div>
+            <h4>Măsuța Hexagon</h4>
+            <p class="card__meta">Stejar și rășină · 100 × 60 × 42 cm</p>
+            <div class="card__buy">
+              <span class="price">899 lei</span>
+              <a class="card__cta" data-link="whatsapp" data-wa="Bună! Mă interesează măsuța Hexagon (899 lei)." href="#contact">Comandă →</a>
+            </div>
           </li>
-          <li class="cat">
-            <a data-link="masute" href="#">
-              <img src="/img/k3-rasina-800.webp" width="800" height="452" loading="lazy" decoding="async" alt="Rășină lichidă cu glitter, materialul din care se toarnă măsuțele river table" />
-              <span class="cat__label"><span>Măsuțe river table</span><i aria-hidden="true">→</i></span>
-            </a>
+          <li class="card">
+            <div class="card__media"><img src="/img/p-masa-tricolor-700.webp" srcset="/img/p-masa-tricolor-700.webp 700w, /img/p-masa-tricolor-1400.webp 1400w" sizes="(min-width: 1100px) 24vw, (min-width: 700px) 46vw, 92vw" width="700" height="419" loading="lazy" decoding="async" alt="Măsuță de cafea tricoloră din lamele de stejar și rășină, într-un living luminos" /></div>
+            <h4>Măsuța Tricolor</h4>
+            <p class="card__meta">Roșu, galben, albastru · 100 × 60 × 42 cm</p>
+            <div class="card__buy">
+              <span class="price">699 lei</span>
+              <a class="card__cta" data-link="whatsapp" data-wa="Bună! Mă interesează măsuța Tricolor (699 lei)." href="#contact">Comandă →</a>
+            </div>
           </li>
-          <li class="cat">
-            <a data-link="seturiSah" href="#">
-              <img src="/img/k4-rege-roz-800.webp" width="800" height="452" loading="lazy" decoding="async" alt="Rege de șah din rășină roz cu glitter, în lumină caldă" />
-              <span class="cat__label"><span>Seturi de șah</span><i aria-hidden="true">→</i></span>
-            </a>
+          <li class="card">
+            <div class="card__media"><img src="/img/p-masa-geometric-700.webp" srcset="/img/p-masa-geometric-700.webp 700w, /img/p-masa-geometric-1400.webp 1400w" sizes="(min-width: 1100px) 24vw, (min-width: 700px) 46vw, 92vw" width="700" height="466" loading="lazy" decoding="async" alt="Măsuță de cafea cu model geometric alb, negru și stejar natur, văzută de sus" /></div>
+            <h4>Măsuța Geometric</h4>
+            <p class="card__meta">Alb, negru și stejar · 100 × 60 × 42 cm</p>
+            <div class="card__buy">
+              <span class="price">699 lei</span>
+              <a class="card__cta" data-link="whatsapp" data-wa="Bună! Mă interesează măsuța Geometric alb-negru (699 lei)." href="#contact">Comandă →</a>
+            </div>
+          </li>
+          <li class="card">
+            <div class="card__media"><img src="/img/p-masa-marmura-700.webp" srcset="/img/p-masa-marmura-700.webp 700w, /img/p-masa-marmura-1400.webp 1400w" sizes="(min-width: 1100px) 24vw, (min-width: 700px) 46vw, 92vw" width="700" height="466" loading="lazy" decoding="async" alt="Măsuță de cafea cu blat din rășină cu efect de marmură neagră, pe un covor" /></div>
+            <h4>Măsuța Marmură</h4>
+            <p class="card__meta">Rășină cu efect de marmură · 100 × 60 × 42 cm</p>
+            <div class="card__buy">
+              <span class="price">1200 lei</span>
+              <a class="card__cta" data-link="whatsapp" data-wa="Bună! Mă interesează măsuța cu efect de marmură (1200 lei)." href="#contact">Comandă →</a>
+            </div>
           </li>
         </ul>
 
-        <p class="kicker more__kicker">Tot din atelier</p>
+        <!-- BAIE ȘI PERETE -->
+        <div class="group__head">
+          <p class="kicker group__kicker">Pentru baie și perete</p>
+          <p class="group__note">Blaturi de lavoar și tablouri din lemn, din același atelier.</p>
+        </div>
+        <ul class="cards">
+          <li class="card">
+            <div class="card__media"><img src="/img/p-lavoar-mozaic-700.webp" srcset="/img/p-lavoar-mozaic-700.webp 700w, /img/p-lavoar-mozaic-1400.webp 1400w" sizes="(min-width: 1100px) 24vw, (min-width: 700px) 46vw, 92vw" width="700" height="466" loading="lazy" decoding="async" alt="Blat de lavoar cu mozaic de travertin colorat încadrat în stejar" /></div>
+            <h4>Blat lavoar Mozaic</h4>
+            <p class="card__meta">Travertin și stejar · 60 × 40 × 3,5 cm</p>
+            <div class="card__buy">
+              <span class="price">399 lei</span>
+              <a class="card__cta" data-link="whatsapp" data-wa="Bună! Mă interesează blatul de lavoar Mozaic (399 lei)." href="#contact">Comandă →</a>
+            </div>
+          </li>
+          <li class="card">
+            <div class="card__media"><img src="/img/p-lavoar-triunghiuri-700.webp" srcset="/img/p-lavoar-triunghiuri-700.webp 700w, /img/p-lavoar-triunghiuri-1400.webp 1400w" sizes="(min-width: 1100px) 24vw, (min-width: 700px) 46vw, 92vw" width="700" height="466" loading="lazy" decoding="async" alt="Blat de lavoar din triunghiuri de stejar, văzut din unghi" /></div>
+            <h4>Blat lavoar Triunghiuri</h4>
+            <p class="card__meta">Lamele de stejar · 60 × 40 × 3,5 cm</p>
+            <div class="card__buy">
+              <span class="price">399 lei</span>
+              <a class="card__cta" data-link="whatsapp" data-wa="Bună! Mă interesează blatul de lavoar Triunghiuri (399 lei)." href="#contact">Comandă →</a>
+            </div>
+          </li>
+          <li class="card">
+            <div class="card__media"><img src="/img/p-tablou-cuburi-700.webp" srcset="/img/p-tablou-cuburi-700.webp 700w, /img/p-tablou-cuburi-1400.webp 1400w" sizes="(min-width: 1100px) 24vw, (min-width: 700px) 46vw, 92vw" width="700" height="489" loading="lazy" decoding="async" alt="Tablou din cuburi de lemn colorate, în nuanțe pastel" /></div>
+            <h4>Tablou Cuburi colorate</h4>
+            <p class="card__meta">Lemn pe stejar alb mat · 100 × 60 cm</p>
+            <div class="card__buy">
+              <span class="price">249 lei</span>
+              <a class="card__cta" data-link="whatsapp" data-wa="Bună! Mă interesează tabloul Cuburi colorate (249 lei)." href="#contact">Comandă →</a>
+            </div>
+          </li>
+          <li class="card">
+            <div class="card__media"><img src="/img/p-tablou-geometric-700.webp" srcset="/img/p-tablou-geometric-700.webp 700w, /img/p-tablou-geometric-1400.webp 1400w" sizes="(min-width: 1100px) 24vw, (min-width: 700px) 46vw, 92vw" width="700" height="466" loading="lazy" decoding="async" alt="Tablou geometric din lamele albe, negre și stejar, deasupra unei canapele" /></div>
+            <h4>Tablou Geometric</h4>
+            <p class="card__meta">Alb, negru și stejar · 105 × 65 cm</p>
+            <div class="card__buy">
+              <span class="price">249 lei</span>
+              <a class="card__cta" data-link="whatsapp" data-wa="Bună! Mă interesează tabloul Geometric (249 lei)." href="#contact">Comandă →</a>
+            </div>
+          </li>
+        </ul>
+
+        <!-- ȘAH -->
+        <p class="kicker group__kicker">Seturi de șah</p>
         <article class="product product--wide product--alt">
-          <a class="product__media" data-link="sah" href="#">
-            <img src="/img/k5-tabla-sah-800.webp" srcset="/img/k5-tabla-sah-800.webp 800w, /img/k5-tabla-sah-1600.webp 1600w" sizes="(min-width: 900px) 46vw, 92vw" width="800" height="452" loading="lazy" decoding="async" alt="Set complet de piese de șah din rășină roz cu glitter, așezate pe tablă" />
+          <div class="product__media">
+            <img src="/img/p-sah-roz-mov-700.webp" srcset="/img/p-sah-roz-mov-700.webp 700w, /img/p-sah-roz-mov-1400.webp 1400w" sizes="(min-width: 900px) 46vw, 92vw" width="700" height="527" loading="lazy" decoding="async" alt="Set de șah din rășină roz și mov cu glitter, așezat pe tablă" />
             <span class="tag">Ideal pentru cadou</span>
-          </a>
+          </div>
           <div class="product__body">
             <h3 data-product="sah.name">Setul de șah Roz &amp; Mov</h3>
-            <p>Piese de șah și dame din rășină cu glitter, tablă din vinil rulabilă 28 × 28 cm, cutie cadou 18 × 12 × 12 cm. Regele are 68 mm.</p>
+            <p>Piese de șah și dame turnate în rășină, cu tablă și cutie de lemn. Douăsprezece combinații de culori, de la alb-negru la mov cu glitter și rășină transparentă cu foiță aurie.</p>
             <div class="product__buy">
               <span class="price"><span data-product="sah.price">160</span> lei</span>
-              <a class="btn btn--dark" data-link="sah" href="#">Comandă</a>
+              <a class="btn btn--dark" data-link="whatsapp" data-wa="Bună! Mă interesează un set de șah din rășină." href="#contact">Comandă</a>
             </div>
           </div>
         </article>
@@ -177,22 +342,22 @@
         </header>
         <ol class="steps__list">
           <li class="step">
-            <img src="/img/o-pas-lamele-800.webp" width="800" height="450" loading="lazy" decoding="async" alt="Lumină caldă peste lamelele de stejar ale oglinzii" />
+            <img src="/img/f-02-800.webp" width="800" height="450" loading="lazy" decoding="async" alt="Lamelă de stejar tăiată la unghi pe fierăstrăul circular" />
             <span class="step__n">01</span>
-            <h3>Alegem lamelele</h3>
-            <p>Alegem fiecare lamelă după fibră și culoare.</p>
+            <h3>Pregătim și decupăm lamelele</h3>
+            <p>Stejar ales după fibră, tăiat la unghi, apoi șlefuit una câte una.</p>
           </li>
           <li class="step">
-            <img src="/img/o-pas-slefuit-800.webp" width="800" height="450" loading="lazy" decoding="async" alt="Muchiile lamelelor de stejar și rama argintie, văzute din lateral" />
+            <img src="/img/f-04-800.webp" width="800" height="450" loading="lazy" decoding="async" alt="Lamele de stejar vopsite în alb, negru, albastru și verde, cu pensula" />
             <span class="step__n">02</span>
-            <h3>Le tăiem și le șlefuim</h3>
-            <p>O tăiem și o șlefuim.</p>
+            <h3>Le vopsim</h3>
+            <p>O parte primesc culoare, restul rămân în stejar natur.</p>
           </li>
           <li class="step">
-            <img src="/img/o-pas-asezat-800.webp" width="800" height="450" loading="lazy" decoding="async" alt="Modelul chevron al oglinzii, închis complet în jurul ramei" />
+            <img src="/img/f-05-800.webp" width="800" height="450" loading="lazy" decoding="async" alt="Lamele lipite pe cadru, formând un model geometric" />
             <span class="step__n">03</span>
-            <h3>Le așezăm de mână</h3>
-            <p>O așezăm cu mâna, până când modelul se închide perfect.</p>
+            <h3>Le lipim pe cadru și montăm oglinda</h3>
+            <p>Lamelele se lipesc pe un cadru de MDF, apoi vin baghetele și oglinda.</p>
           </li>
         </ol>
       </section>

@@ -1,5 +1,5 @@
 import { defineConfig, type Plugin } from 'vite';
-import { SITE, PRODUCTS, LINKS } from './src/config';
+import { SITE, PRODUCTS, LINKS, CATALOG } from './src/config';
 
 // Injectează schema.org Product (preț în RON) din src/config.ts, ca să existe o singură sursă.
 const jsonLd = () => {
@@ -11,22 +11,22 @@ const jsonLd = () => {
     url,
   });
   const data = [
-    {
+    ...CATALOG.map((p) => ({
       '@context': 'https://schema.org',
       '@type': 'Product',
-      name: PRODUCTS.oglinda.name,
-      description: `Oglindă decorativă geometrică, ${PRODUCTS.oglinda.size}, lamele din stejar natural, șipci de pin, model chevron, ramă argintie. Lucrată manual.`,
-      image: `${SITE.url}/img/o-lumina-1600.webp`,
+      name: p.name,
+      description: `${p.description} Lucrat manual în atelierul AMADORA.`,
+      image: `${SITE.url}/img/p-${p.image}-1400.webp`,
       brand: { '@type': 'Brand', name: SITE.name },
-      material: 'Stejar natural, pin',
-      offers: offer(PRODUCTS.oglinda.price, LINKS.oglinda),
-    },
+      material: p.material,
+      offers: offer(p.price, `${SITE.url}/#colectie`),
+    })),
     {
       '@context': 'https://schema.org',
       '@type': 'Product',
       name: PRODUCTS.sah.name,
-      description: 'Set piese de șah și dame din rășină cu glitter roz / mov, lucrat manual. Tablă din vinil rulabilă 28 × 28 cm, cutie cadou 18 × 12 × 12 cm, rege 68 mm.',
-      image: `${SITE.url}/img/k5-tabla-sah-1600.webp`,
+      description: 'Set piese de șah și dame din rășină cu glitter roz / mov, lucrat manual, cu tablă și cutie de lemn.',
+      image: `${SITE.url}/img/p-sah-roz-mov-1400.webp`,
       brand: { '@type': 'Brand', name: SITE.name },
       material: 'Rășină epoxidică cu glitter',
       offers: offer(PRODUCTS.sah.price, LINKS.sah),
